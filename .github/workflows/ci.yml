@@ -1,0 +1,38 @@
+name: Validate and package
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install Lua tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes lua5.1 lua-check
+      - name: Syntax and lint
+        run: |
+          luac5.1 -p ForeverWarlock/*.lua
+          luacheck ForeverWarlock
+      - name: Regression tests
+        run: lua5.1 tests/run.lua
+      - name: Package addon
+        shell: pwsh
+        run: ./tools/package.ps1
+      - name: Upload installable addon
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ForeverWarlock
+          path: |
+            dist/*.zip
+            dist/*.sha256
+          if-no-files-found: error

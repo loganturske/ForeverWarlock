@@ -1,0 +1,14 @@
+## Interface: 16001
+## Title: ForeverWarlock
+## Notes: Native target DoT timers, missing reminders, and supported refresh highlights for Warlocks in WoW: Forever.
+## Author: loganturske
+## Version: 0.1.0
+## Dependencies: Blizzard_AuraContainer
+## SavedVariablesPerCharacter: ForeverWarlockDB
+## X-License: MIT
+## X-Website: https://github.com/loganturske/ForeverWarlock
+
+Config.lua
+Spells.lua
+Display.lua
+Core.lua

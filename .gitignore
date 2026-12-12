@@ -1,0 +1,9 @@
+/dist/
+/build/
+*.zip
+*.sha256
+*.luac
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
